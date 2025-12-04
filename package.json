@@ -1,0 +1,45 @@
+{
+  "name": "mcp-workshop",
+  "version": "1.0.0",
+  "description": "MCP Workshop for Chalmers Students - Learn to build AI-connected tools with Model Context Protocol",
+  "type": "module",
+  "private": true,
+  "workspaces": [
+    "exercises/*",
+    "solutions/*"
+  ],
+  "scripts": {
+    "setup": "node setup.js",
+    "ex1": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx exercises/01-basic-server/src/index.ts",
+    "ex2": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx exercises/02-calculator-tool/src/index.ts",
+    "ex2.1": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx exercises/02.1-error-handling/src/index.ts",
+    "ex3": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx exercises/03-prompts/src/index.ts",
+    "ex4": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx exercises/04-joke-api/src/index.ts",
+    "sol1": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx solutions/01-basic-server/src/index.ts",
+    "sol2": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx solutions/02-calculator-tool/src/index.ts",
+    "sol2.1": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx solutions/02.1-error-handling/src/index.ts",
+    "sol3": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx solutions/03-prompts/src/index.ts",
+    "sol4": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx solutions/04-joke-api/src/index.ts",
+    "ex5": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx exercises/05-sendify-mcp/src/index.ts",
+    "sol5": "npx @modelcontextprotocol/inspector npx --yes -p tsx tsx solutions/05-sendify-mcp/src/index.ts",
+    "dev:ex1": "npm run dev --workspace=exercises/01-basic-server",
+    "dev:ex2": "npm run dev --workspace=exercises/02-calculator-tool",
+    "dev:ex4": "npm run dev --workspace=exercises/04-joke-api",
+    "test:ex1": "node exercises/01-basic-server/build/index.js",
+    "test:ex2": "node exercises/02-calculator-tool/build/index.js",
+    "test:ex4": "node exercises/04-joke-api/build/index.js"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/inspector": "^0.1.0"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "workshop",
+    "typescript",
+    "ai",
+    "tutorial"
+  ],
+  "author": "MCP Workshop Team",
+  "license": "MIT"
+}
