@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 
+import { invariant } from "@epic-web/invariant";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { invariant } from "@epic-web/invariant";
 
 const server = new McpServer(
   {
@@ -58,7 +58,8 @@ server.registerTool(
   "get_joke_by_type",
   {
     title: "Get Joke By Type",
-    description: "Fetches a joke of a specific type (general, programming, knock-knock)",
+    description:
+      "Fetches a joke of a specific type (general, programming, knock-knock)",
     inputSchema: {
       type: z
         .enum(["general", "programming", "knock-knock"])
@@ -71,7 +72,11 @@ server.registerTool(
     },
   },
   async ({ type }) => {
-    const joke = await fetchJokeAPI(`/jokes/${type}/random`);
+    const jokes: any[] = await fetchJokeAPI(`/jokes/${type}/random`);
+
+    invariant(jokes.length > 0, "No jokes are available");
+
+    const joke = jokes[0];
 
     return {
       content: [
@@ -81,9 +86,9 @@ server.registerTool(
         },
       ],
       structuredContent: {
+        type: type,
         setup: joke.setup,
         punchline: joke.punchline,
-        type: type,
       },
     };
   }
